@@ -13,12 +13,12 @@ The [Core](https://github.com/tommzn/hdb-datasource-core) contains interfaces an
 ### Weather
 Weather data sources fetches current weather data and a 7-days forecast from OpenWeatherMap.
 
-Repository: (https://github.com/tommzn/hdb-datasource-weather)
+Repository: https://github.com/tommzn/hdb-datasource-weather
 
 ### Exchange Rates
 Exchange rates are requested from [...].
 
-Repository: (https://github.com/tommzn/hdb-datasource-exchangerate)
+Repository: https://github.com/tommzn/hdb-datasource-exchangerate
 
 ## Events
 Each datasoure publishes it's data as an event to AWS SQS. Events structures are maintained in a central event schema repo.
@@ -27,5 +27,6 @@ Each datasoure publishes it's data as an event to AWS SQS. Events structures are
 
 Based on central events schema programming language specific data structures are generated at each change.
 
-||Language||Generated Event Structures||
-|Golang|(https://github.com/tommzn/hdb-events-go)|
+| Language | Generated Event Structures |
+|----------|----------------------------|
+| Golang | (https://github.com/tommzn/hdb-events-go) |
