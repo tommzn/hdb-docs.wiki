@@ -2,7 +2,7 @@
 
 ## General Architecture
 This picture shows all componenty of the HomeDashboard project.
-![General Architecture](img/GeneralArchitecture_v2.png)
+![General Architecture](img/GeneralArchitecture_v2_1.png)
 
 ## Datasources
 Datsources collect data or process events to generate new data. Each datasource will publish it's data to a separate queue in AWS SQS. 
