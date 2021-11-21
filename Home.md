@@ -2,10 +2,10 @@
 
 ## General Architecture
 This picture shows all componenty of the HomeDashboard project.
-![General Architecture](img/GeneralArchitecture_v1.png)
+![General Architecture](img/GeneralArchitecture_v2.png)
 
 ## Datasources
-Datsources collect data or process events to generate new data. Each datasource will publish it's data to a separate queue in AWS SQS.
+Datsources collect data or process events to generate new data. Each datasource will publish it's data to a separate queue in AWS SQS. 
 
 ### Core 
 The [Core](https://github.com/tommzn/hdb-datasource-core) contains interfaces and generic components which will be used by datasources.
@@ -16,9 +16,20 @@ Weather data sources fetches current weather data and a 7-days forecast from Ope
 Repository: https://github.com/tommzn/hdb-datasource-weather
 
 ### Exchange Rates
-Exchange rates are requested from [...].
+Exchange rates are requested from a publisc API for defined currencie combinations.
 
 Repository: https://github.com/tommzn/hdb-datasource-exchangerate
+
+### AWS Billing
+AWS uploads a billing report several times a day to a defined S3 bucket. A billing calculator picks this report up, calculates total cost of current AWS usage and publish this costs as a message.
+
+Repository: https://github.com/tommzn/hdb-datasource-awsbilling
+
+### Indoor Climate
+Indoor climate date, temperature, humidity and sensor battery status, is collected by ioBroker from several sensors and published to a MQTT topic running on a Raspberry PI 3B+. 
+A consumer, running on Kubernetes will listen to this indoor climate topics and publish all received messages to an AWS SQS queue.
+
+Repository: https://github.com/tommzn/hdb-datasource-indoorclimate
 
 ## Events
 Each datasoure publishes it's data as an event to AWS SQS. Events structures are maintained in a central event schema repo.
@@ -29,4 +40,7 @@ Based on central events schema programming language specific data structures are
 
 | Language | Generated Event Structures |
 |----------|----------------------------|
-| Golang | (https://github.com/tommzn/hdb-events-go) |
+| Golang   | https://github.com/tommzn/hdb-events-go |
+
+## Event Archiver
+For archiving each message will be published to a separate archive queue as well. An archiver will pick up all messages and persist them to a S3 bucket.
