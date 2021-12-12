@@ -2,7 +2,7 @@
 
 ## General Architecture
 This picture shows all componenty of the HomeDashboard project.
-![General Architecture](img/GeneralArchitecture_v2_1.png)
+![General Architecture](img/GeneralArchitecture_v3.png)
 
 ## Datasources
 Datsources collect data or process events to generate new data. Each datasource will publish it's data to a separate queue in AWS SQS. 
@@ -30,6 +30,15 @@ Indoor climate date, temperature, humidity and sensor battery status, is collect
 A consumer, running on Kubernetes will listen to this indoor climate topics and publish all received messages to an AWS SQS queue.
 
 Repository: https://github.com/tommzn/hdb-datasource-indoorclimate
+
+## Message Forwarding 
+Kafka is uses as source for all renderers. Default retention time for all topics is 1 day, which means renderer can read entire topic content on startup. 
+With this approach a separate persistence layer, like a database, is not necessary.
+
+### Message Agent
+Message reads messages from SQS queues and forward all of them to Kafka topics. 
+
+Repository: https://github.com/tommzn/hdb-message-agent
 
 ## Events
 Each datasoure publishes it's data as an event to AWS SQS. Events structures are maintained in a central event schema repo.
