@@ -2,7 +2,7 @@
 
 ## General Architecture
 This picture shows all componenty of the HomeDashboard project.
-![General Architecture](img/GeneralArchitecture_v3.png)
+![General Architecture](img/GeneralArchitecture_v3_1.png)
 
 ## Datasources
 Datsources collect data or process events to generate new data. Each datasource will publish it's data to a separate queue in AWS SQS. 
@@ -26,8 +26,7 @@ AWS uploads a billing report several times a day to a defined S3 bucket. A billi
 Repository: https://github.com/tommzn/hdb-datasource-awsbilling
 
 ### Indoor Climate
-Indoor climate date, temperature, humidity and sensor battery status, is collected by ioBroker from several sensors and published to a MQTT topic running on a Raspberry PI 3B+. 
-A consumer, running on Kubernetes will listen to this indoor climate topics and publish all received messages to an AWS SQS queue.
+Indoor climate date, temperature, humidity and sensor battery status, is collected vi Bluetooth connect from several sensors and published to an AWS SQS queue.
 
 Repository: https://github.com/tommzn/hdb-datasource-indoorclimate
 
@@ -56,7 +55,7 @@ Based on central events schema programming language specific data structures are
 For archiving each message will be published to a separate archive queue as well. An archiver will pick up all messages and persist them to a S3 bucket.
 
 ## Indoor Climate Sensors
-To collect indoor climate we use Xiaomi Mi Temperature and humidity monitor 2. Sensors will send their data to ioBroker running on a RaspberryPi.
+To collect indoor climate we use Xiaomi Mi Temperature and humidity monitor 2. A daemon running on a Raspberry Pi 4B connects to all this sersors in a defined schedule to collect their data.
 ### Customer Firmware
 By default this Xiaomi doesn't broadcast their data. To enable sending climate data on a defined schedule, e.g. each 10 minutes, you've to flash it with a custom firmare.
 Use [Telink Flasher for Mi Thermostat](https://atc1441.github.io/TelinkFlasher.html). This page provides a possibility to change some device settings, temperature unit or advertising internal, as well.
