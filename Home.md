@@ -1,7 +1,7 @@
 # HomeDashboard Project Documentation
 
 ## General Architecture
-This picture shows all componenty of the HomeDashboard project.
+This picture shows all components of the HomeDashboard project.
 ![General Architecture](img/GeneralArchitecture_v3_2.png)
 
 ## Datasources
