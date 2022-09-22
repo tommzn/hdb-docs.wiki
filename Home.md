@@ -40,7 +40,7 @@ Message agent reads messages from SQS queues and forward all of them to Kafka to
 Repository: https://github.com/tommzn/hdb-message-agent
 
 ## Events
-Each datasoure publishes it's data as an event to AWS SQS. Events structures are maintained in a central event schema repo.
+Each datasoure publishes it's data as an event to AWS SQS. Event structures are maintained in a central event schema repo.
 
 [Event Schema](https://github.com/tommzn/hdb-events)
 
