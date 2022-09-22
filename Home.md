@@ -2,7 +2,7 @@
 
 ## General Architecture
 This picture shows all componenty of the HomeDashboard project.
-![General Architecture](img/GeneralArchitecture_v3_1.png)
+![General Architecture](img/GeneralArchitecture_v3_2.png)
 
 ## Datasources
 Datsources collect data or process events to generate new data. Each datasource will publish it's data to a separate queue in AWS SQS. 
@@ -16,7 +16,7 @@ Weather data sources fetches current weather data and a 7-days forecast from Ope
 Repository: https://github.com/tommzn/hdb-datasource-weather
 
 ### Exchange Rates
-Exchange rates are requested from a publisc API for defined currencie combinations.
+Exchange rates are requested from a publisc API for defined currency combinations.
 
 Repository: https://github.com/tommzn/hdb-datasource-exchangerate
 
@@ -26,7 +26,7 @@ AWS uploads a billing report several times a day to a defined S3 bucket. A billi
 Repository: https://github.com/tommzn/hdb-datasource-awsbilling
 
 ### Indoor Climate
-Indoor climate date, temperature, humidity and sensor battery status, is collected vi Bluetooth connect from several sensors and published to an AWS SQS queue.
+Indoor climate date, temperature, humidity and sensor battery status, is collected sensors places in each roome. See [Indoor Climate Sensors](https://github.com/tommzn/hdb-docs/wiki#indoor-climate-sensors) for more details about this sensors.
 
 Repository: https://github.com/tommzn/hdb-datasource-indoorclimate
 
@@ -35,7 +35,7 @@ Kafka is uses as source for all renderers. Default retention time for all topics
 With this approach a separate persistence layer, like a database, is not necessary.
 
 ### Message Agent
-Message reads messages from SQS queues and forward all of them to Kafka topics. 
+Message agent reads messages from SQS queues and forward all of them to Kafka topics. 
 
 Repository: https://github.com/tommzn/hdb-message-agent
 
@@ -55,7 +55,7 @@ Based on central events schema programming language specific data structures are
 For archiving each message will be published to a separate archive queue as well. An archiver will pick up all messages and persist them to a S3 bucket.
 
 ## Indoor Climate Sensors
-To collect indoor climate we use Xiaomi Mi Temperature and humidity monitor 2. A daemon running on a Raspberry Pi 4B connects to all this sersors in a defined schedule to collect their data.
+For indoor climate we use Xiaomi Mi Temperature and humidity monitor 2. 
 ### Customer Firmware
 By default this Xiaomi doesn't broadcast their data. To enable sending climate data on a defined schedule, e.g. each 10 minutes, you've to flash it with a custom firmare.
 Use [Telink Flasher for Mi Thermostat](https://atc1441.github.io/TelinkFlasher.html). This page provides a possibility to change some device settings, temperature unit or advertising internal, as well.
