@@ -17,6 +17,6 @@ Thanks to SyncSign for offereing such a developer friendly solution! It frees me
 Cheers!  
 Thomas
 
-Links
+## Links
 - [SyncSign](https://sync-sign.com)
 - [HomeDashboard Docs](https://github.com/tommzn/hdb-docs/wiki)
