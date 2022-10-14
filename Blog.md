@@ -1,5 +1,6 @@
 # Weather & indoor climate using SyncSign's custom renderer
-I've been looking for a solution to display weather and indoor climate data on an eInk screen for a long time. The idea was to use a low power eInk display which wakes up in a defined schedule, checks whether there are new data and updates the screen if it's required. After a few attempts with micro controllers and different eInk display I came aross SyncSign's website and read through their product descriptions and documentation. 
+I've been looking for a solution to display weather and indoor climate data on an eInk screen for a long time. The idea was to use a low power eInk display which wakes up in a defined schedule, checks whether there are new data and updates the screen if it's necessary. After a few attempts with micro controllers and different eInk display I came aross SyncSign's website and read through their product descriptions and documentation. 
+
 And there was what I was looking for - a display which is able to connect to a customer rederer to display contents based on structued JSON with diferent fonts, icons and so on - Great!
 
 So I started to build my own backend to provide weather and indoor climate data for my own custom renderer. After a few month it's working and displays all the information I need.
