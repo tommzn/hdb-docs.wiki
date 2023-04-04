@@ -2,7 +2,7 @@
 
 ## General Architecture
 This picture shows all components of the HomeDashboard project.
-![General Architecture](img/GeneralArchitecture_v3_2.png)
+![General Architecture](img/GeneralArchitecture_v4.png)
 
 ## Datasources
 Datsources collect data or process events to generate new data. Each datasource will publish it's data to a separate queue in AWS SQS. 
@@ -55,8 +55,4 @@ Based on central events schema programming language specific data structures are
 For archiving each message will be published to a separate archive queue as well. An archiver will pick up all messages and persist them to a S3 bucket.
 
 ## Indoor Climate Sensors
-For indoor climate we use Xiaomi Mi Temperature and humidity monitor 2. 
-### Customer Firmware
-By default this Xiaomi doesn't broadcast their data. To enable sending climate data on a defined schedule, e.g. each 10 minutes, you've to flash it with a custom firmare.
-Use [Telink Flasher for Mi Thermostat](https://atc1441.github.io/TelinkFlasher.html). This page provides a possibility to change some device settings, temperature unit or advertising internal, as well.
-Here some useful notes https://github.com/AlCalzone/ioBroker.ble/issues/352
+For indoor climate we use Shelly H&T Plus sensors. This sensors provides a MQTT integration to send updates of measurements to a topic. Each update is consumes from a device specific topic and send to indoorclimate queue on AWS SQS.
